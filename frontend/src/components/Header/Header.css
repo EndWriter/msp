@@ -1,0 +1,260 @@
+/* Import des styles globaux */
+@import '../../styles/globals.css';
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  background: var(--card-bg);
+  min-height: 80px;
+  width: 100%;
+  position: relative;
+  font-family: var(--font-family);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+  user-select: none;
+}
+
+.logo-container:hover {
+  opacity: 0.85;
+}
+
+.logo-container:active {
+  opacity: 0.7;
+  transform: scale(0.98);
+}
+
+.org-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.who-title,
+.who-subtitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--who-blue);
+  line-height: 1.2;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+/* Groupe thème avec soleil, toggle et lune */
+.theme-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs);
+  transition: var(--transition-fast);
+}
+
+.theme-icon {
+  transition: var(--transition-fast);
+}
+.theme-icon:hover {
+  cursor:pointer;
+}
+/* Animation selon le thème actif */
+[data-theme="light"] .sun-icon {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .moon-icon {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+[data-theme="light"] .moon-icon,
+[data-theme="dark"] .sun-icon {
+  opacity: 0.4;
+  filter: grayscale(80%);
+}
+
+.user-icon img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-medium);
+}
+
+.user-icon img:hover {
+  transform: scale(1.08);
+}
+
+.user-icon-wrapper {
+  position: relative;
+}
+
+.user-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-fast);
+}
+
+.user-icon:hover {
+  transform: scale(1.1);
+}
+
+/* User dropdown menu */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px var(--shadow);
+  min-width: 220px;
+  z-index: var(--z-dropdown);
+  animation: fadeIn var(--transition-fast);
+}
+
+.user-info {
+  padding: var(--spacing-md);
+}
+
+.user-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: var(--font-size-md);
+}
+
+.user-email {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.dropdown-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: var(--spacing-md);
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background-color: var(--button-secondary-hover);
+}
+
+.dropdown-item svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* .language {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+} */
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .header-container {
+    padding: var(--spacing-md);
+    min-height: 60px;
+  }
+
+  .logo-container {
+    gap: var(--spacing-sm);
+  }
+
+  .org-text {
+    display: none;
+  }
+
+  .header-controls {
+    gap: var(--spacing-md);
+  }
+
+  .theme-group {
+    gap: var(--spacing-xs);
+    padding: 0;
+  }
+
+  .user-dropdown {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    min-width: 100%;
+    max-height: 70vh;
+    overflow-y : auto;
+    animation: slideUp var(--transition-medium);
+  }
+
+  .user-info {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .dropdown-item {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .user-icon:hover,
+  .user-icon img:hover,
+  .logo-container:hover {
+    transform: none;
+    opacity: 1;
+  }
+
+  .dropdown-item:hover {
+    background-color: transparent;
+  }
+
+  .dropdown-item:active {
+    background-color: var(--button-secondary-hover);
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

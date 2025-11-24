@@ -1,0 +1,121 @@
+.data-visualization-view {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.view-title {
+  font-family: var(--font-family);
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.view-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Actions row */
+.actions-section .actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Filters row */
+.filters-section .filters-row {
+  width: 100%;
+}
+
+/* Charts grid */
+.charts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.chart-row {
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.chart-row.full-width {
+  width: 100%;
+}
+
+.chart-row.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.chart-col {
+  flex: 1;
+}
+
+/* Loading, Error, Empty states */
+.loading-state,
+.error-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xxl);
+  text-align: center;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-card);
+}
+
+.loading-state .spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-light);
+  border-top-color: var(--who-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--spacing-md);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-state p,
+.empty-state p {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  margin: var(--spacing-xs) 0;
+}
+
+.error-state p:first-child {
+  color: var(--chart-red);
+  font-weight: var(--font-weight-semibold);
+}
+
+.empty-state strong {
+  color: var(--who-blue);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .data-visualization-view {
+    padding: var(--spacing-md);
+  }
+
+  .view-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .actions-section .actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

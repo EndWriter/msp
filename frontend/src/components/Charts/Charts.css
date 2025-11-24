@@ -1,0 +1,106 @@
+/* Container des graphiques */
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxl);
+  animation: fadeIn var(--transition-medium);
+}
+
+/* Wrapper de chaque graphique */
+.chart-wrapper {
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-medium);
+  position: relative;
+}
+
+.chart-wrapper:hover {
+  box-shadow: 0 8px 16px var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Titre du graphique */
+.chart-title {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  font-family: 'Fira Sans', sans-serif;
+}
+
+/* Contenu du graphique */
+.chart-content {
+  width: 100%;
+  height: 400px;
+  position: relative;
+}
+
+/* Message quand pas de données */
+.chart-no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-family: 'Fira Sans', sans-serif;
+  font-size: var(--font-size-md);
+}
+
+/* Graphique à barres horizontales (prend toute la largeur en haut) */
+.chart-horizontal-bar {
+  grid-column: 1 / -1;
+}
+
+.chart-horizontal-bar .chart-content {
+  height: 500px;
+}
+
+/* Canvas Chart.js */
+.chart-content canvas {
+  max-width: 100%;
+  height: 100% !important;
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .chart-horizontal-bar {
+    grid-column: 1;
+  }
+
+  .chart-wrapper {
+    padding: var(--spacing-md);
+  }
+
+  .chart-content {
+    height: 300px;
+  }
+
+  .chart-horizontal-bar .char-content {
+    height: 400px;
+  }
+
+  .chart-wrapper:hover {
+    transform: none;
+  }
+}

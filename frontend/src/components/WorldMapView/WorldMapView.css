@@ -1,0 +1,16 @@
+.worldmap-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.worldmap-section {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .worldmap-view {
+    gap: var(--spacing-md);
+  }
+}

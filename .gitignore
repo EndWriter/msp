@@ -1,0 +1,85 @@
+# === LOGS ===
+#logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# === NODE / FRONTEND ===
+node_modules/
+dist/
+dist-ssr/
+*.local
+frontend/node_modules/
+frontend/dist/
+
+# === PYTHON / DJANGO ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.pot
+*.mo
+venv/
+env/
+.venv/
+ENV/
+backend/etl/covid/
+backend/etl/locations/df_referentiel_locations.pkl
+backend/etl/locations/df_referentiel_who_regions.pkl
+backend/etl/locations/full_clean_locations.csv
+backend/etl/locations/full_clean_locations.json
+backend/etl/locations/temp_data.pkl
+backend/etl/locations/who_regions_temp_data.pkl
+
+# === ENV / SECRETS ===
+.env
+*.env
+*.key
+*.pem
+*.crt
+
+# === IDE / OS ===
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# === TESTS / COVERAGE ===
+coverage/
+*.coverage
+.pytest_cache/
+junit.xml
+htmlcov/
+
+# === STATIC / MEDIA ===
+media/
+staticfiles/
+
+# === BUILD OUTPUT ===
+build/
+out/
+
+# === PICKLE FILES ===
+*.pkl
+backend/etl/locations/full_clean_locations.csv
+backend/etl/locations/full_clean_locations.json
+
+# === CYPRESS ===
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+.cypress/
+cypress/results/
+mochawesome-report/
+frontend/.cache

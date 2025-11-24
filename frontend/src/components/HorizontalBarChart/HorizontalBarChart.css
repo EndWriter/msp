@@ -1,0 +1,139 @@
+.chart-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    box-shadow: 0 2px 8px var(--shadow);
+    margin-bottom: var(--spacing-xl);
+    transition: box-shadow var(--transition-medium);
+    border: 1px solid var(--border-card);
+}
+
+.chart-container:hover {
+    box-shadow: 0 4px 16px var(--shadow-hover);
+}
+
+.chart-title {
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--border-light);
+}
+
+/* Tooltip */
+
+.d3-tooltip {
+    position: absolute;
+    background: var(--primary-bg);
+    color: var(--text-white);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    z-index: var(--z-modal);
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: opacity var(--transition-fast);
+}
+
+.d3-tooltip strong {
+    color: var(--who-light-blue);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Axes */
+
+.x-axis path,
+.y-axis path {
+    stroke: var(--chart-axis);
+    stroke-width: 1;
+}
+
+.x-axis line,
+.y-axis line {
+    stroke: var(--chart-axis);
+}
+
+.x-axis text,
+.y-axis text {
+    fill: var(--text-secondary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+}
+
+/* Grid */
+.grid line {
+    stroke: var(--chart-grid);
+    stroke-dasharray: 3, 3;
+    opacity: 0.5;
+}
+
+.grid path {
+    stroke-width: 0;
+}
+
+/* Bar */
+.bar {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.bar:hover {
+    filter: brightness(1.1);
+}
+
+/* Legend */
+
+.legend text {
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    fill: var(--text-secondary);
+    cursor: default;
+}
+
+.legend rect {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.legend rect:hover {
+    filter: brightness(1.1);
+}
+
+/* Value */
+.value-label {
+    font-family: var(--font-family);
+    font-size: var(--font-size-xs);
+    fill: var(--text-muted);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: var(--spacing-lg);
+  }
+
+  .chart-title {
+    font-size: var(--font-size-md);
+  }
+
+  .x-axis text,
+  .y-axis text {
+    font-size: 10px;
+  }
+
+  .d3-tooltip {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .legend text {
+    font-size: var(--font-size-xs);
+  }
+}

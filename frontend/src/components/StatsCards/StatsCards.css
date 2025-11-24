@@ -1,0 +1,186 @@
+/* Cards container */
+.stats-cards-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    animation: fadeIn var(--transition-fast);
+}
+
+/* Individual card */
+.stats-card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-top: none;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-xs);
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    min-height: 85px;
+    justify-content: center;
+}
+
+.stats-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transition: height var(--transition-fast);
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+.stats-card:hover::before {
+    height: 4px;
+}
+
+/* Card title */
+.stats-card-title {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Card value */
+.stats-card-value {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+    line-height: 1;
+}
+
+/* Couleurs spécifiques - New Cases */
+.stat-new-cases::before {
+    background-color: var(--stat-new-cases);
+}
+
+.stat-new-cases .stats-card-title {
+    color: var(--stat-new-cases);
+}
+
+.stat-new-cases .stats-card-value {
+    color: var(--stat-new-cases);
+}
+
+/* Couleurs spécifiques - Total Cases */
+.stat-total-cases::before {
+    background-color: var(--stat-total-cases);
+}
+
+.stat-total-cases .stats-card-title {
+    color: var(--stat-total-cases);
+}
+
+.stat-total-cases .stats-card-value {
+    color: var(--stat-total-cases);
+}
+
+/* Couleurs spécifiques - New Deaths */
+.stat-new-deaths::before {
+    background-color: var(--stat-new-deaths);
+}
+
+.stat-new-deaths .stats-card-title {
+    color: var(--stat-new-deaths);
+}
+
+.stat-new-deaths .stats-card-value {
+    color: var(--stat-new-deaths);
+}
+
+/* Couleurs spécifiques - Total Deaths */
+.stat-total-deaths::before {
+    background-color: var(--stat-total-deaths);
+}
+
+.stat-total-deaths .stats-card-title {
+    color: var(--stat-total-deaths);
+}
+
+.stat-total-deaths .stats-card-value {
+    color: var(--stat-total-deaths);
+}
+
+/* Couleurs spécifiques - Active Cases */
+.stat-active-cases::before {
+    background-color: var(--stat-active-cases);
+}
+
+.stat-active-cases .stats-card-title {
+    color: var(--stat-active-cases);
+}
+
+.stat-active-cases .stats-card-value {
+    color: var(--stat-active-cases);
+}
+
+/* Couleurs spécifiques - Total Recovered */
+.stat-total-recovered::before {
+    background-color: var(--stat-total-recovered);
+}
+
+.stat-total-recovered .stats-card-title {
+    color: var(--stat-total-recovered);
+}
+
+.stat-total-recovered .stats-card-value {
+    color: var(--stat-total-recovered);
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .stats-card-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .stats-card {
+        padding: var(--spacing-sm);
+        min-height: 75px;
+    }
+
+    .stats-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .stats-card:hover::before {
+        height: 3px;
+    }
+
+    .stats-card-title {
+        font-size: var(--font-size-xs);
+    }
+
+    .stats-card-value {
+        font-size: var(--font-size-lg);
+    }
+}

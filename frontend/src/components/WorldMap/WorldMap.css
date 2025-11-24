@@ -1,0 +1,124 @@
+.world-map-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.world-map-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.country {
+  transition: all 0.2s ease;
+}
+
+.country:hover {
+  filter: brightness(1.2);
+}
+
+/* Zoom controls styling */
+.zoom-controls {
+  pointer-events: all;
+}
+
+.zoom-button rect {
+  transition: all var(--transition-fast);
+}
+
+.zoom-button:hover rect {
+  filter: brightness(1.1);
+}
+
+/* Loading state */
+.loading-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.loading-map .spinner {
+  border: 4px solid var(--border-light);
+  border-top: 4px solid var(--who-blue);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-map p {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Overlay before validation */
+.map-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--text-white);
+  padding: var(--spacing-xl) var(--spacing-xxl);
+  border-radius: var(--radius-md);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.map-overlay p {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  margin: 0;
+}
+
+.map-overlay strong {
+  color: var(--who-light-blue);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .world-map-container {
+    padding: var(--spacing-md);
+    min-height: 400px;
+  }
+
+  .map-overlay {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  .zoom-button rect {
+    width: 35px;
+    height: 35px;
+  }
+
+  .zoom-button text {
+    font-size: 20px;
+  }
+
+  .legend-group {
+    transform: translate(calc(100% - 80px), 50%) !important;
+  }
+
+  .legend-group rect {
+    height: 150px !important;
+  }
+}

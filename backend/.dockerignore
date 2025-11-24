@@ -1,0 +1,30 @@
+# # --- Fichiers statiques et médias ---
+# /staticfiles/
+# /media/
+# /migrations/__pycache__/
+
+# # --- Autres fichiers inutiles ---
+# *.bak
+# *.tmp
+# *.swp
+
+# # --- Tests / caches ---
+# .coverage
+# htmlcov/
+# pytest_cache/
+# .cache/
+
+# # --- Git ---
+# .git
+# .gitignore
+
+# # --- Python / Django ---
+# __pycache__/
+# *.pyc
+# *.pyo
+# *.pyd
+# *.db
+# *.sqlite3
+# *.log
+# *.pot
+# *.mo

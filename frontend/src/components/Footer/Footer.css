@@ -1,0 +1,54 @@
+/* Import des styles globaux */
+@import '../../styles/globals.css';
+
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  min-height: 70px;
+  width: 95%;
+  position: relative;
+  font-family: var(--font-family);
+  margin: 0 auto 30px auto; /* mettre au milieu entre left and right */
+}
+
+.footer-text {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.footer-logo img,
+.footer-logo-right img {
+  color: var(--who-blue);
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  margin-left:10px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .login-footer {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    width: 90%;
+    min-height: auto;
+    margin: 0 auto 20px auto;
+  }
+
+  .footer-text {
+    font-size: var(--font-size-xs);
+    text-align: center;
+  }
+
+  .footer-logo img,
+  .footer-logo-right img {
+    width: 32px;
+    height: 32px;
+  }
+}
